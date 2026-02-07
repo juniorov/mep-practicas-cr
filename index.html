@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧬 Ciencias 8° - Juego de Práctica</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #ec4899;
+            --accent: #06b6d4;
+            --success: #10b981;
+            --error: #ef4444;
+            --warning: #f59e0b;
+            --bg-dark: #0f172a;
+            --bg-card: #1e293b;
+            --text: #f1f5f9;
+            --text-muted: #94a3b8;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #312e81 100%);
+            min-height: 100vh;
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        /* Animated background particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(99, 102, 241, 0.3);
+            border-radius: 50%;
+            animation: float 15s infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; }
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 0;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            text-shadow: 0 0 30px rgba(99, 102, 241, 0.3);
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: 24px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            animation: fadeInUp 0.6s ease;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .btn {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 5px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, var(--secondary), #db2777);
+        }
+
+        .btn-secondary:hover {
+            box-shadow: 0 10px 30px rgba(236, 72, 153, 0.4);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, var(--success), #059669);
+        }
+
+        .btn-warning {
+            background: linear-gradient(135deg, var(--warning), #d97706);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .menu-item {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(236, 72, 153, 0.1));
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            border-radius: 16px;
+            padding: 25px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(99, 102, 241, 0.2);
+        }
+
+        .menu-item i {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .question-number {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+        }
+
+        .question-text {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            color: var(--text);
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 18px 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .option:hover {
+            background: rgba(99, 102, 241, 0.1);
+            border-color: var(--primary);
+            transform: translateX(5px);
+        }
+
+        .option.selected {
+            background: rgba(99, 102, 241, 0.2);
+            border-color: var(--primary);
+        }
+
+        .option.correct {
+            background: rgba(16, 185, 129, 0.2);
+            border-color: var(--success);
+            animation: correctPulse 0.5s ease;
+        }
+
+        .option.incorrect {
+            background: rgba(239, 68, 68, 0.2);
+            border-color: var(--error);
+            animation: shake 0.5s ease;
+        }
+
+        @keyframes correctPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .option-letter {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(99, 102, 241, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: var(--primary);
+            flex-shrink: 0;
+        }
+
+        .option.correct .option-letter {
+            background: var(--success);
+            color: white;
+        }
+
+        .option.incorrect .option-letter {
+            background: var(--error);
+            color: white;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 4px;
+            transition: width 0.5s ease;
+            box-shadow: 0 0 20px rgba(99, 102, 241, 0.5);
+        }
+
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 30px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .score-display {
+            text-align: center;
+            padding: 40px;
+        }
+
+        .score-circle {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: conic-gradient(var(--success) calc(var(--percentage) * 1%), rgba(255,255,255,0.1) 0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+            position: relative;
+            animation: rotateIn 1s ease;
+        }
+
+        @keyframes rotateIn {
+            from { transform: rotate(-180deg) scale(0.5); opacity: 0; }
+            to { transform: rotate(0) scale(1); opacity: 1; }
+        }
+
+        .score-circle::before {
+            content: '';
+            position: absolute;
+            width: 160px;
+            height: 160px;
+            background: var(--bg-card);
+            border-radius: 50%;
+        }
+
+        .score-text {
+            position: relative;
+            z-index: 1;
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--success);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .stat-box {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .stat-box.correct .stat-number { color: var(--success); }
+        .stat-box.incorrect .stat-number { color: var(--error); }
+        .stat-box.total .stat-number { color: var(--accent); }
+
+        .history-list {
+            max-height: 400px;
+            overflow-y: auto;
+            margin-top: 20px;
+        }
+
+        .history-item {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 15px 20px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 4px solid var(--primary);
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .history-date {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .history-score {
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .history-score.excellent { color: var(--success); }
+        .history-score.good { color: var(--accent); }
+        .history-score.regular { color: var(--warning); }
+        .history-score.bad { color: var(--error); }
+
+        .review-section {
+            margin-top: 30px;
+            text-align: left;
+        }
+
+        .review-item {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-left: 4px solid var(--error);
+        }
+
+        .review-item.correct {
+            border-left-color: var(--success);
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .review-answer {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .mode-toggle {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            justify-content: center;
+        }
+
+        .mode-btn {
+            padding: 10px 20px;
+            border-radius: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            background: transparent;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .mode-btn.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+        }
+
+        .hidden { display: none !important; }
+
+        .fade-in { animation: fadeIn 0.5s ease; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .emoji {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .feedback-message {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .feedback-sub {
+            color: var(--text-muted);
+            margin-bottom: 30px;
+        }
+
+        /* Scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 4px;
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 1.8rem; }
+            .stats-grid { grid-template-columns: 1fr; }
+            .score-circle { width: 150px; height: 150px; }
+            .score-circle::before { width: 120px; height: 120px; }
+            .score-text { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+
+    <div class="container">
+        <header>
+            <h1>🧬 Ciencias 8° Año</h1>
+            <p class="subtitle">Práctica para la prueba - III Ciclo EGBA</p>
+        </header>
+
+        <!-- Menú Principal -->
+        <div id="mainMenu" class="card">
+            <div class="mode-toggle">
+                <button class="mode-btn active" onclick="setMode('random')">🎲 Aleatorio</button>
+                <button class="mode-btn" onclick="setMode('ordered')">📋 Orden Original</button>
+            </div>
+
+            <div class="menu-grid">
+                <div class="menu-item" onclick="startGame()">
+                    <span style="font-size: 3rem;">🚀</span>
+                    <h3>Iniciar Práctica</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 10px;">
+                        55 preguntas de Ciencias
+                    </p>
+                </div>
+                <div class="menu-item" onclick="showHistory()">
+                    <span style="font-size: 3rem;">📊</span>
+                    <h3>Historial</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 10px;">
+                        Ver tu progreso
+                    </p>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 30px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1);">
+                <p style="color: var(--text-muted); font-size: 0.9rem;">
+                    Modo actual: <strong id="currentMode" style="color: var(--accent);">Aleatorio</strong>
+                </p>
+            </div>
+        </div>
+
+        <!-- Juego -->
+        <div id="gameScreen" class="hidden">
+            <div class="card">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressBar" style="width: 0%"></div>
+                </div>
+
+                <div class="question-number" id="questionNumber">Pregunta 1 de 55</div>
+
+                <div class="question-text" id="questionText"></div>
+
+                <div class="options" id="optionsContainer"></div>
+
+                <div class="controls">
+                    <button class="btn btn-outline" onclick="confirmExit()">🏠 Salir</button>
+                    <button class="btn btn-secondary" onclick="nextQuestion()" id="nextBtn" disabled>
+                        Siguiente →
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Resultados -->
+        <div id="resultsScreen" class="hidden">
+            <div class="card score-display">
+                <div class="emoji" id="resultEmoji">🎉</div>
+                <div class="feedback-message" id="feedbackMessage">¡Excelente trabajo!</div>
+                <div class="feedback-sub" id="feedbackSub">Has demostrado un gran conocimiento</div>
+
+                <div class="score-circle" id="scoreCircle" style="--percentage: 0">
+                    <div class="score-text" id="scoreText">0%</div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-box correct">
+                        <div class="stat-number" id="correctCount">0</div>
+                        <div class="stat-label">✓ Correctas</div>
+                    </div>
+                    <div class="stat-box incorrect">
+                        <div class="stat-number" id="incorrectCount">0</div>
+                        <div class="stat-label">✗ Incorrectas</div>
+                    </div>
+                    <div class="stat-box total">
+                        <div class="stat-number" id="totalScore">0/55</div>
+                        <div class="stat-label">Total</div>
+                    </div>
+                </div>
+
+                <div style="margin: 30px 0;">
+                    <button class="btn" onclick="startGame()">🔄 Jugar de Nuevo</button>
+                    <button class="btn btn-secondary" onclick="showReview()">👁️ Revisar Respuestas</button>
+                    <button class="btn btn-outline" onclick="showMainMenu()">🏠 Menú Principal</button>
+                </div>
+            </div>
+
+            <div id="reviewContainer" class="hidden">
+                <div class="card">
+                    <h3 style="margin-bottom: 20px; text-align: center;">📋 Revisión de Respuestas</h3>
+                    <div class="review-section" id="reviewList"></div>
+                    <div style="text-align: center; margin-top: 20px;">
+                        <button class="btn btn-outline" onclick="hideReview()">Cerrar Revisión</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Historial -->
+        <div id="historyScreen" class="hidden">
+            <div class="card">
+                <h2 style="text-align: center; margin-bottom: 10px;">📊 Historial de Prácticas</h2>
+                <p style="text-align: center; color: var(--text-muted); margin-bottom: 30px;">
+                    Tu progreso a lo largo del tiempo
+                </p>
+
+                <div class="history-list" id="historyList">
+                    <p style="text-align: center; color: var(--text-muted); padding: 40px;">
+                        No hay prácticas registradas aún. ¡Comienza a jugar!
+                    </p>
+                </div>
+
+                <div style="text-align: center; margin-top: 30px;">
+                    <button class="btn btn-outline" onclick="showMainMenu()">← Volver al Menú</button>
+                    <button class="btn btn-warning" onclick="clearHistory()" style="margin-left: 10px;">
+                        🗑️ Borrar Historial
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Base de datos de preguntas extraídas del PDF
+        const questionsDB = [
+            {
+                id: 1,
+                text: "En la célula eucariota se presenta como un complejo sistema de membranas dispuestas en forma de sacos aplanados, cisternas y túbulos que están interconectados entre sí, con una organización variada en los diferentes tipos celulares. Sus membranas se continúan con la envoltura nuclear y en otra dirección se pueden extender hasta las proximidades de la membrana plasmática, llegando a representar más de la mitad del total de las membranas de una célula. La organela se denomina:",
+                options: ["A) Aparato de Golgi", "B) Membrana celular", "C) Retículo endoplásmico"],
+                correct: 2,
+                image: null
+            },
+            {
+                id: 2,
+                text: "Se encuentra envuelto por una doble capa de lípidos, una membrana que transporta las proteínas enviadas por el aparato de Golgi. En su interior se encuentra una mezcla de enzimas digestivas específicas para la célula en la que se encuentra. La organela a la que se hace referencia se denomina:",
+                options: ["A) Lisosoma", "B) Ribosoma", "C) Vacuola"],
+                correct: 0,
+                image: "organela_membrana"
+            },
+            {
+                id: 3,
+                text: "El aparato de Golgi es un orgánulo exclusivo de los eucariotas (animales, plantas y hongos). Se trata de una organela que se encarga de transportar y embalar las proteínas generadas en el retículo endoplásmico, pasando por una serie de cambios que hacen que sean funcionales una vez liberadas. En relación con el concepto del aparato de Golgi, el texto anterior hace referencia a:",
+                options: ["A) Solo su función", "B) Solo su estructura", "C) Estructura y función"],
+                correct: 0,
+                image: "golgi"
+            },
+            {
+                id: 4,
+                text: "Las células vegetales, fúngicas y bacterianas (pero no animales) disponen de una envoltura por encima de la membrana plasmática. Esta estructura recubre la membrana y su función es la de otorgar rigidez extra a la célula y protegerla todavía más del medio exterior. En las plantas está formada básicamente de celulosa. La información anterior se refiere a la estructura denominada:",
+                options: ["A) Vacuola", "B) Cloroplasto", "C) Pared celular"],
+                correct: 2,
+                image: "celula_vegetal"
+            },
+            {
+                id: 5,
+                text: "La función principal representa la respiración celular y también es responsable de la producción de energía para que la célula pueda llevar a cabo diversas actividades. La organela a la que se hace referencia se denomina:",
+                options: ["A) Lisosoma", "B) Vacuola", "C) Mitocondria"],
+                correct: 2,
+                image: "mitocondria"
+            },
+            {
+                id: 6,
+                text: "Considerando el ciclo celular y la mitosis, ¿cuál de las siguientes opciones hace referencia a lo que ocurre en la fase representada?",
+                options: ["A) Cuadruplica su tamaño y hace una copia de su ADN", "B) Forma dos células hijas idénticas a la madre", "C) Realiza las funciones vitales de la célula"],
+                correct: 1,
+                image: "mitosis"
+            },
+            {
+                id: 7,
+                text: "Fase de crecimiento del ciclo celular en la que continúa la síntesis de proteínas y ARN. Al final de este período se observan cambios en la estructura celular, que indican el principio de la división celular. Tiene una duración entre 3-4 horas. Termina cuando la cromatina empieza a condensarse. La fase descrita anteriormente se denomina:",
+                options: ["A) G1", "B) G2", "C) M"],
+                correct: 1,
+                image: "ciclo_celular"
+            },
+            {
+                id: 8,
+                text: "En este proceso las células dan lugar a nuevas células. En los organismos unicelulares coincide con la creación de un nuevo ser, en los pluricelulares, las nuevas células forman parte de los nuevos tejidos para sustituir a los que mueren o para crecer. El proceso al que se hace referencia se denomina:",
+                options: ["A) Crecimiento", "B) Regeneración", "C) Reproducción"],
+                correct: 2,
+                image: null
+            },
+            {
+                id: 9,
+                text: "La multiplicación celular es el proceso por el cual una célula crece y se divide para producir dos células hijas. Conduce a un aumento creciente del número de células y, por lo tanto, es un mecanismo rápido de aumento de los:",
+                options: ["A) Crecimiento", "B) Regeneración", "C) Tejidos"],
+                correct: 0,
+                image: null
+            },
+            {
+                id: 10,
+                text: "Pueden producir mutación celular la exposición a los rayos ultravioleta, los rayos X y las sustancias químicas, entre ellas, el benzopireno. Cuanto más tiempo se fume, más sustancias cancerígenas se absorben. ¿A qué aspecto del cáncer hace referencia la información anterior?",
+                options: ["A) A la importancia", "B) Solo a las causas", "C) Causa y consecuencia"],
+                correct: 2,
+                image: null
+            },
+            {
+                id: 11,
+                text: "I. Esta forma de energía se obtiene cuando dos cuerpos con diferente temperatura se ponen en contacto térmico. II. Esta forma de energía es fundamental para el desarrollo de la vida en la Tierra ya que permite el proceso de la fotosíntesis. III. Proviene del interior de la Tierra, es extraída a través del vapor de agua donde, producto de la actividad volcánica, el magma calienta fuentes de agua. La información anterior se refiere, respectivamente, a la energía:",
+                options: ["A) Magnética, solar y eólica", "B) Calórica, solar y geotérmica", "C) Calórica, magnética y geotérmica"],
+                correct: 1,
+                image: null
+            },
+            {
+                id: 12,
+                text: "Un motor eléctrico es una máquina eléctrica que transforma energía eléctrica en energía mecánica por medio de interacciones electromagnéticas. Algunos de los motores eléctricos son reversibles. Basados en la información anterior, ¿cuál o cuáles afirmaciones son correctas? I. Un motor eléctrico transforma energía eléctrica en energía mecánica. II. Los motores también pueden transformar la energía mecánica en energía eléctrica. III. La transformación de energía eléctrica en mecánica y viceversa también implica el uso de energía.",
+                options: ["A) I", "B) I y II", "C) I, II y III"],
+                correct: 2,
+                image: null
+            },
+            {
+                id: 13,
+                text: "Un niño de 20kg se desliza sobre un tobogán sin fricción partiendo desde el reposo a 4m de altura. En el recorrido alcanza una rapidez de 6,26m/s cuando se encuentra a 1m de altura, y continúa hasta alcanzar la máxima rapidez al tocar el suelo. Al tomar como punto de referencia el suelo, es correcto afirmar que la energía cinética del niño es:",
+                options: ["A) Mayor en la posición 1 que en la posición 2", "B) Menor en la posición 3 que en la posición 2", "C) Mayor en la posición 3 que en la posición 2"],
+                correct: 2,
+                image: "tobogan"
+            },
+            {
+                id: 14,
+                text: "¿Cuál es la energía mecánica del niño (20kg) en la posición 1 (a 4m de altura)?",
+                options: ["A) 80J", "B) 196J", "C) 784J"],
+                correct: 2,
+                image: "tobogan"
+            },
+            {
+                id: 15,
+                text: "Una esfera se encuentra en diferentes posiciones: en el punto 1 está en reposo, empieza a deslizarse por la rampa pasando por el punto 2, continúa hasta pasar por el punto 3. Considerando que el rozamiento es despreciable, es correcto afirmar que en:",
+                options: ["A) 1 solo hay energía cinética", "B) 1, 2 y 3 la energía es mecánica", "C) 1 y 2 la energía potencial es igual"],
+                correct: 1,
+                image: "rampa"
+            },
+            {
+                id: 16,
+                text: "Si la esfera de 3,00kg se encuentra en la posición 1 en reposo a 2,00m de altura respecto al suelo, ¿cuál es la energía mecánica de la esfera?",
+                options: ["A) 0J", "B) 19,6J", "C) 58,8J"],
+                correct: 2,
+                image: "rampa"
+            },
+            {
+                id: 17,
+                text: "Gonzalo estudia para un curso de cocina donde aprende que el pollo entero debe alcanzar los 347K, mientras que unas chuletas de cerdo los 160°F. ¿Cuál es el valor de ambas temperaturas en grados Celsius, respectivamente?",
+                options: ["A) 74°C y 71°C", "B) 74°C y 433°C", "C) 620°C y 71°C"],
+                correct: 0,
+                image: null
+            },
+            {
+                id: 18,
+                text: "I. Es una forma de transmisión de datos a través de una estructura muy fina construida en su interior por vidrio transparente o materiales plásticos. II. Se trata de un dispositivo que utiliza la emisión de luz concentrando gran cantidad de energía en un solo rayo. Los avances tecnológicos anteriores corresponden, respectivamente, a:",
+                options: ["A) Láser y fibra óptica", "B) Fibra óptica y láser", "C) Láser y ondas de radio"],
+                correct: 1,
+                image: null
+            },
+            {
+                id: 19,
+                text: "En el hogar se puede hacer un uso eficiente de la energía a fin de que no existan pérdidas. ¿Cuál es el principio físico o ley con el que se relaciona la información anterior?",
+                options: ["A) II ley de Newton", "B) De gravitación universal", "C) De conservación de la materia y la energía"],
+                correct: 2,
+                image: null
+            },
+            {
+                id: 20,
+                text: "I. Calentadores solares de agua en lugar de termo duchas eléctricas. II. Ventanas con colectores solares que alimentan la red eléctrica del edificio. III. Aerogeneradores industriales que generan electricidad a edificios. ¿Cuáles se refieren a las aplicaciones de la energía eólica y solar?",
+                options: ["A) III eólica y I, II solar", "B) I, II eólica y III solar", "C) I eólica y II, III solar"],
+                correct: 0,
+                image: null
+            },
+            {
+                id: 21,
+                text: "¿Cuál de las siguientes opciones corresponde a un elemento químico que se comporta como un material conductor de la corriente eléctrica en un circuito?",
+                options: ["A) Nitrógeno", "B) Selenio", "C) Cobre"],
+                correct: 2,
+                image: "circuito"
+            },
+            {
+                id: 22,
+                text: "El calcio está presente en toda la materia orgánica. El aluminio se utiliza para producir envases para conservar alimentos. Los materiales citados, ¿cuál de las siguientes características presentan en común?",
+                options: ["A) Se representan por fórmulas químicas", "B) Están formados por átomos", "C) Se clasifican como mezclas"],
+                correct: 1,
+                image: null
+            },
+            {
+                id: 23,
+                text: "Algunos de los elementos más abundantes en la corteza terrestre, en orden decreciente son el Si, Al, Fe y Ca. ¿Cuál opción corresponde al nombre correcto con que se representan los elementos, en el orden respectivo?",
+                options: ["A) Azufre, arsénico, helio, carbono", "B) Silicio, aluminio, hierro, calcio", "C) Azufre, aluminio, helio, calcio"],
+                correct: 1,
+                image: null
+            },
+            {
+                id: 24,
+                text: "Elementos esenciales para el cuerpo humano: 1. Oxígeno, 2. Potasio, 3. Azufre, 4. Zinc. ¿Cuál es el símbolo que representa cada uno de los elementos, en el orden 1, 2, 3 y 4?",
+                options: ["A) O, P, S, Sn", "B) O, K, S, Zn", "C) O, K, Ag, Zn"],
+                correct: 1,
+                image: null
+            },
+            {
+                id: 25,
+                text: "Un estudiante desea clasificar elementos químicos: Si(1), Cu(2), H(3), Rb(4), F(5), Ge(6). ¿Cuál opción contiene los números de los elementos clasificados como metaloides?",
+                options: ["A) 1 y 4", "B) 1 y 6", "C) 1, 2 y 6"],
+                correct: 1,
+                image: null
+            },
+            {
+                id: 26,
+                text: "Con la misma clasificación anterior (Si(1), Cu(2), H(3), Rb(4), F(5), Ge(6)), ¿cuál opción contiene los números de los elementos clasificados como metales?",
+                options: ["A) 1 y 6", "B) 2 y 4", "C) 1, 3 y 4"],
+                correct: 1,
+                image: null
+            },
+            {
+                id: 27,
+                text: "Elemento representativo metaloide, ubicado en el cuarto período, perteneciente a la familia del nitrógeno. ¿Cuál es el nombre del elemento químico al que se refiere la información anterior?",
+                options: ["A) Germanio", "B) Antimonio", "C) Arsénico"],
+                correct: 2,
+                image: null
+            },
+            {
+                id: 28,
+                text: "Las especies químicas Cromo(1), Zinc(2), Estaño(3) se ubican, en el orden 1, 2 y 3, en los bloques de elementos denominados:",
+                options: ["A) Transición, transición y representativo", "B) Representativo, transición y transición", "C) Representativo, transición y representativo"],
+                correct: 0,
+                image: null
+            },
+            {
+                id: 29,
+                text: "Considerando los elementos: 1. Litio, 2. Cloro, 3. Calcio, 4. Carbono. ¿Cuál opción contiene el nombre de la familia y el período al que pertenece uno de estos elementos?",
+                options: ["A) 3 - Térreos - período 3", "B) 1 - Alcalino - período 4", "C) 2 - Halógeno - período 3"],
+                correct: 2,
+                image: "cilindros"
+            },
+            {
+                id: 30,
+                text: "Características de un grupo de elementos químicos: • Forman hilos • Son utilizados como conductores de luz y calor • Con ellos se pueden formar láminas, por lo que se utilizan para hacer ollas. ¿Cuáles nombres pueden corresponder a elementos con esas características?",
+                options: ["A) Oro, cobre y aluminio", "B) Cloro, cobre y aluminio", "C) Carbono, cobre y arsénico"],
+                correct: 0,
+                image: null
+            },
+            {
+                id: 31,
+                text: "El átomo es la unidad estructural de los elementos químicos. Los átomos de carbono, hidrógeno, oxígeno, nitrógeno y fósforo (CHONP) tienen propiedades físicoquímicas que los hacen únicos. ¿Cuál es la partícula subatómica que les da identidad a los átomos de los elementos citados?",
+                options: ["A) Protones", "B) Neutrones", "C) Nucleones"],
+                correct: 0,
+                image: null
+            },
+            {
+                id: 32,
+                text: "Es correcto afirmar que en los átomos neutros de nitrógeno y fósforo, formadores de organismos vivos, el número de neutrones en cada átomo es:",
+                options: ["A) N = 7, P = 15", "B) N = 7, P = 16", "C) N = 14, P = 31"],
+                correct: 1,
+                image: null
+            },
+            {
+                id: 33,
+                text: "La fórmula química del cuarzo es SiO₂. El átomo de silicio (Si) presenta 14 protones, 15 neutrones y 14 electrones. ¿Cuál de las siguientes opciones presenta una afirmación correcta para el átomo de silicio?",
+                options: ["A) Los 15 neutrones se localizan en la periferia del átomo", "B) Los 14 protones tienen carga positiva y se localizan en el núcleo", "C) Los 14 electrones son neutros y se encuentran en la nube electrónica"],
+                correct: 1,
+                image: null
+            },
+            {
+                id: 34,
+                text: "Considerando las especies químicas: 1) ¹²⁷X⁻¹₅₃, 2) ¹³⁵X₅₃, 3) ¹²⁷X⁺²₅₀. Es correcto afirmar que son isótopos:",
+                options: ["A) 1 y 2 al tener igual Z y diferente A", "B) 1 y 3 al tener igual A y diferente Z", "C) 1, 2 y 3 por tener diferente el número de neutrones"],
+                correct: 0,
+                image: null
+            },
+            {
+                id: 35,
+                text: "De las especies químicas representadas anteriormente (1) ¹²⁷X⁻¹₅₃, 2) ¹³⁵X₅₃, 3) ¹²⁷X⁺²₅₀), es correcto afirmar para la número 3 que la cantidad de partículas es de:",
+                options: ["A) 50 protones, 77 neutrones, 50 electrones", "B) 50 protones, 77 neutrones, 48 electrones", "C) 77 protones, 77 neutrones, 48 electrones"],
+                correct: 1,
+                image: null
+            },
+            {
+                id: 36,
+                text: "De las especies químicas representadas anteriormente, ¿cuál de las siguientes opciones es correcta?",
+                options: ["A) 1 – catión, 2 – neutro, 3 – anión", "B) 1 – anión, 2 – neutro, 3 – catión", "C) 1 y 2 son cationes, 3 es isótopo"],
+                correct: 1,
+                image: null
+            },
+            {
+                id: 37,
+                text: "Con el experimento de la lámina de oro y partículas alfa, el científico propuso que el átomo tiene cargas positivas concentradas en un conglomerado central. ¿Cuál es el científico que realizó este experimento y a qué conclusión llegó?",
+                options: ["A) Max Planck, el comportamiento dual del electrón", "B) Ernest Rutherford, la existencia del núcleo y protones", "C) Werner Heisenberg, demostró el principio de incertidumbre"],
+                correct: 1,
+                image: "rutherford"
+            },
+            {
+                id: 38,
+                text: "¿Cuántos electrones posee una especie química neutra que tiene 15 protones y 16 neutrones?",
+                options: ["A) 31", "B) 16", "C) 15"],
+                correct: 2,
+                image: null
+            },
+            {
+                id: 39,
+                text: "¿Cuántos electrones poseen las especies Fe²⁺ y Co³⁺, en orden respectivo?",
+                options: ["A) 54 y 56", "B) 30 y 32", "C) 24 y 24"],
+                correct: 2,
+                image: null
+            },
+            {
+                id: 40,
+                text: "Considerando la tabla: Especie 1 (36p, 48n), Especie 2 (29p, 34n), Especie 3 (33p, 42n), Especie 4 (36p, 50n). ¿Cuáles números contienen información de dos especies químicas que son isótopos entre sí?",
+                options: ["A) 2 y 3", "B) 1 y 4", "C) 1 y 3"],
+                correct: 1,
+                image: null
+            },
+            {
+                id: 41,
+                text: "Logros de científicos en la radiactividad: 1. Recibe premio Nobel de Química en 1911, 2. Descubrimiento del polonio y del radio en 1898, 3. Descubre las partículas alfa, beta y rayos gamma, 4. Descubrió que las sales de uranio emitían espontáneamente. De los logros anteriores, es correcto afirmar que los referidos a Marie Curie corresponden a:",
+                options: ["A) 2 y 4", "B) 1 y 2", "C) 1 y 3"],
+                correct: 1,
+                image: null
+            },
+            {
+                id: 42,
+                text: "La radiactividad artificial o inducida consiste en provocar en el laboratorio la transformación de un átomo en otro como resultado de una reacción nuclear. ¿Cuál opción se refiere a un proceso de radiactividad artificial?",
+                options: ["A) Desintegración espontánea en núcleos de átomos inestables", "B) Bombardear núcleos de boro y aluminio con partículas alfa", "C) La emisión de radiación en las sales de uranio"],
+                correct: 1,
+                image: null
+            },
+            {
+                id: 43,
+                text: "La fusión nuclear es un proceso en el cual núcleos atómicos se unen para formar núcleos más pesados, por lo que se libera gran cantidad de energía. ¿Cuál de las siguientes opciones presenta un ejemplo correcto de fusión nuclear?",
+                options: ["A) La bomba atómica por desintegración del uranio 235", "B) Empleo de trazadores radiactivos para visualizar órganos en el cuerpo", "C) Reacciones nucleares entre átomos de hidrógeno para formar átomos de helio en el Sol"],
+                correct: 2,
+                image: null
+            },
+            {
+                id: 44,
+                text: "La radiación UV es absorbida por la capa de ozono de la Tierra. Los efectos beneficiosos incluyen la producción de vitamina D. Las quemaduras solares, envejecimiento prematuro y cáncer de piel son efectos de la sobreexposición. ¿Cuál tipo de radiación es peligrosa para la salud?",
+                options: ["A) Visible", "B) Ultravioleta", "C) Ondas de radio"],
+                correct: 1,
+                image: null
+            },
+            {
+                id: 45,
+                text: "Características de un radioisótopo: • Altamente tóxico • Usado en radioterapia • Sirve para esterilizar equipo médico • Puede producir dolor de cabeza, fiebre, vómito. ¿Cuál radioisótopo se ajusta a la descripción?",
+                options: ["A) Carbono-14", "B) Cobalto-60", "C) Yodo-131"],
+                correct: 1,
+                image: null
+            },
+            {
+                id: 46,
+                text: "Una central nuclear utiliza como recurso energético uranio-235 o plutonio-239. Con 1 gramo de uranio se obtiene la misma energía eléctrica que en la combustión de 2500kg de carbón. ¿Cuál opción presenta una característica de las centrales nucleares para generar electricidad?",
+                options: ["A) Utilizan fisión nuclear de átomos pesados", "B) Utilizan como materia prima 2500kg de carbón", "C) Transforman la radiación electromagnética emitida por el Sol"],
+                correct: 0,
+                image: null
+            },
+            {
+                id: 47,
+                text: "Según la información anterior sobre centrales nucleares, es correcto afirmar que una ventaja o beneficio del uso de centrales nucleares en la producción de electricidad corresponde a:",
+                options: ["A) El uso de uranio 235 y plutonio 239", "B) La obtención de mucha energía con poco material nuclear", "C) La existencia en el mundo de 450 centrales nucleares según la OIEA"],
+                correct: 1,
+                image: null
+            },
+            {
+                id: 48,
+                text: "Con respecto a la formación de los suelos, el horizonte C corresponde a la capa:",
+                options: ["A) Inferior sobre la roca no meteorizada", "B) Donde se acumulan arcillas y óxidos de hierro", "C) Superior con descomposición de materia orgánica"],
+                correct: 0,
+                image: null
+            },
+            {
+                id: 49,
+                text: "Algunas de las características que presentan los suelos de turba que permiten reconocerlos entre otros tipos de suelo es que presentan:",
+                options: ["A) Textura suave y alto contenido de agua y nutrientes", "B) Elevada salinidad que limita el crecimiento de las plantas", "C) Alta toxicidad, baja porosidad, pero gran capacidad de retener agua"],
+                correct: 0,
+                image: null
+            },
+            {
+                id: 50,
+                text: "I. La presión generada por el calor interno de la Tierra hace que la corteza terrestre se fracture en placas tectónicas. En Costa Rica la placa Caribe se desliza por encima de la placa Cocos en subducción. II. En ocasiones la presión interior del magma se hace muy intensa, dando lugar al ascenso del magma. Este evento es frecuente en el 'cinturón de fuego del Pacífico'. La información anterior corresponde a los fenómenos geotectónicos denominados:",
+                options: ["A) I vulcanismo y II deslizamiento", "B) I vulcanismo y II sismicidad", "C) I sismicidad y II vulcanismo"],
+                correct: 2,
+                image: null
+            },
+            {
+                id: 51,
+                text: "En zonas bajas o valles, se puede observar un tipo de roca que se forma de los sedimentos y fragmentos de otras preexistentes, requieren de mucha presión y en ocasiones contienen fósiles. ¿Cuál es el tipo de roca mencionada?",
+                options: ["A) Ígnea", "B) Plutónica", "C) Sedimentaria"],
+                correct: 2,
+                image: null
+            },
+            {
+                id: 52,
+                text: "Conocidas también como rocas volcánicas, se forman cuando el magma se enfría en la superficie. ¿Cuál es el tipo de roca al cual se refiere la información anterior?",
+                options: ["A) Metamórfica", "B) Sedimentaria", "C) Ígnea extrusiva"],
+                correct: 2,
+                image: null
+            },
+            {
+                id: 53,
+                text: "Este tipo de rocas se distinguen por ser las más abundantes de la corteza terrestre, forman placas tectónicas y el magma volcánico. La información anterior se refiere a las rocas:",
+                options: ["A) Ígneas", "B) Calcareas", "C) Metamórficas"],
+                correct: 0,
+                image: null
+            },
+            {
+                id: 54,
+                text: "I. Se producen por la acumulación de restos de organismos vivos o restos erosionados de otras rocas que se van compactando por varios procesos conocidos en conjunto como diagénesis. II. Se forman cuando la presión elevada y las altas temperaturas del interior de la corteza terrestre modifican la estructura de otras rocas. La información anterior se refiere a rocas:",
+                options: ["A) I ígneas y II sedimentarias", "B) I sedimentarias y II ígneas", "C) I sedimentarias y II metamórficas"],
+                correct: 2,
+                image: null
+            },
+            {
+                id: 55,
+                text: "Implicaciones del uso de suelos: I. Los cultivos que reemplazan los bosques causan un empobrecimiento progresivo del suelo. II. La protección del bosque evita la erosión del suelo. III. El sobrepastoreo disminuye la capacidad del suelo de absorber agua. IV. Las áreas de conservación permiten al bosque fijar la tierra. ¿Cuáles representan implicaciones socioeconómicas positivas y cuáles negativas?",
+                options: ["A) I y III positivas, II y IV negativas", "B) II y III positivas, I y IV negativas", "C) II y IV positivas, I y III negativas"],
+                correct: 2,
+                image: null
+            }
+        ];
+
+        // Variables de estado
+        let currentQuestions = [];
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let answers = [];
+        let gameMode = 'random';
+        let gameStartTime = null;
+
+        // Inicializar partículas de fondo
+        function initParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 15 + 's';
+                particle.style.animationDuration = (10 + Math.random() * 10) + 's';
+                container.appendChild(particle);
+            }
+        }
+
+        // Cambiar modo de juego
+        function setMode(mode) {
+            gameMode = mode;
+            document.querySelectorAll('.mode-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            document.getElementById('currentMode').textContent = mode === 'random' ? 'Aleatorio' : 'Orden Original';
+        }
+
+        // Iniciar juego
+        function startGame() {
+            // Preparar preguntas según modo
+            if (gameMode === 'random') {
+                currentQuestions = [...questionsDB].sort(() => Math.random() - 0.5);
+            } else {
+                currentQuestions = [...questionsDB].sort((a, b) => a.id - b.id);
+            }
+
+            currentQuestionIndex = 0;
+            score = 0;
+            answers = [];
+            gameStartTime = new Date();
+
+            showScreen('gameScreen');
+            showQuestion();
+        }
+
+        // Mostrar pregunta actual
+        function showQuestion() {
+            const question = currentQuestions[currentQuestionIndex];
+            const progress = ((currentQuestionIndex + 1) / currentQuestions.length) * 100;
+
+            document.getElementById('progressBar').style.width = progress + '%';
+            document.getElementById('questionNumber').textContent = `Pregunta ${currentQuestionIndex + 1} de ${currentQuestions.length}`;
+            document.getElementById('questionText').textContent = question.text;
+
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+
+            question.options.forEach((option, index) => {
+                const div = document.createElement('div');
+                div.className = 'option';
+                div.innerHTML = `
+                    <div class="option-letter">${String.fromCharCode(65 + index)}</div>
+                    <div>${option}</div>
+                `;
+                div.onclick = () => selectOption(index, div);
+                optionsContainer.appendChild(div);
+            });
+
+            document.getElementById('nextBtn').disabled = true;
+            document.getElementById('nextBtn').textContent = currentQuestionIndex < currentQuestions.length - 1 ? 'Siguiente →' : 'Ver Resultados 🏆';
+        }
+
+        // Seleccionar opción
+        function selectOption(selectedIndex, element) {
+            // Deshabilitar todas las opciones
+            const options = document.querySelectorAll('.option');
+            options.forEach(opt => opt.style.pointerEvents = 'none');
+
+            const question = currentQuestions[currentQuestionIndex];
+            const isCorrect = selectedIndex === question.correct;
+
+            // Marcar respuesta
+            if (isCorrect) {
+                element.classList.add('correct');
+                score++;
+            } else {
+                element.classList.add('incorrect');
+                options[question.correct].classList.add('correct');
+            }
+
+            // Guardar respuesta
+            answers.push({
+                question: question,
+                selected: selectedIndex,
+                correct: isCorrect
+            });
+
+            // Habilitar botón siguiente
+            document.getElementById('nextBtn').disabled = false;
+        }
+
+        // Siguiente pregunta
+        function nextQuestion() {
+            currentQuestionIndex++;
+
+            if (currentQuestionIndex < currentQuestions.length) {
+                showQuestion();
+            } else {
+                finishGame();
+            }
+        }
+
+        // Finalizar juego
+        function finishGame() {
+            const percentage = Math.round((score / currentQuestions.length) * 100);
+            const gameEndTime = new Date();
+
+            // Guardar en historial
+            const historyItem = {
+                date: gameEndTime.toLocaleString('es-ES'),
+                score: score,
+                total: currentQuestions.length,
+                percentage: percentage,
+                mode: gameMode,
+                correct: score,
+                incorrect: currentQuestions.length - score
+            };
+
+            let history = JSON.parse(localStorage.getItem('scienceGameHistory') || '[]');
+            history.unshift(historyItem);
+            localStorage.setItem('scienceGameHistory', JSON.stringify(history));
+
+            // Mostrar resultados
+            showScreen('resultsScreen');
+
+            // Configurar círculo de progreso
+            const circle = document.getElementById('scoreCircle');
+            circle.style.setProperty('--percentage', percentage);
+
+            document.getElementById('scoreText').textContent = percentage + '%';
+            document.getElementById('correctCount').textContent = score;
+            document.getElementById('incorrectCount').textContent = currentQuestions.length - score;
+            document.getElementById('totalScore').textContent = `${score}/${currentQuestions.length}`;
+
+            // Mensaje personalizado según puntaje
+            const emoji = document.getElementById('resultEmoji');
+            const message = document.getElementById('feedbackMessage');
+            const sub = document.getElementById('feedbackSub');
+
+            if (percentage >= 90) {
+                emoji.textContent = '🏆';
+                message.textContent = '¡Excelente trabajo!';
+                sub.textContent = '¡Dominas los temas de Ciencias!';
+                message.style.color = 'var(--success)';
+            } else if (percentage >= 70) {
+                emoji.textContent = '🌟';
+                message.textContent = '¡Muy bien hecho!';
+                sub.textContent = 'Tienes un buen conocimiento, ¡sigue así!';
+                message.style.color = 'var(--accent)';
+            } else if (percentage >= 50) {
+                emoji.textContent = '💪';
+                message.textContent = '¡Buen intento!';
+                sub.textContent = 'Hay áreas por mejorar, ¡sigue practicando!';
+                message.style.color = 'var(--warning)';
+            } else {
+                emoji.textContent = '📚';
+                message.textContent = '¡Sigue estudiando!';
+                sub.textContent = 'Repasa los temas y vuelve a intentarlo';
+                message.style.color = 'var(--error)';
+            }
+        }
+
+        // Mostrar revisión
+        function showReview() {
+            const container = document.getElementById('reviewList');
+            container.innerHTML = '';
+
+            answers.forEach((answer, index) => {
+                const div = document.createElement('div');
+                div.className = `review-item ${answer.correct ? 'correct' : ''}`;
+
+                const selectedText = answer.question.options[answer.selected];
+                const correctText = answer.question.options[answer.question.correct];
+
+                div.innerHTML = `
+                    <div class="review-header">
+                        <span>Pregunta ${index + 1}</span>
+                        <span>${answer.correct ? '✓ Correcta' : '✗ Incorrecta'}</span>
+                    </div>
+                    <div style="margin-bottom: 10px; font-size: 0.95rem;">${answer.question.text.substring(0, 100)}...</div>
+                    <div class="review-answer">
+                        <div>Tu respuesta: <strong style="color: ${answer.correct ? 'var(--success)' : 'var(--error)'}">${selectedText}</strong></div>
+                        ${!answer.correct ? `<div>Correcta: <strong style="color: var(--success)">${correctText}</strong></div>` : ''}
+                    </div>
+                `;
+
+                container.appendChild(div);
+            });
+
+            document.getElementById('reviewContainer').classList.remove('hidden');
+        }
+
+        function hideReview() {
+            document.getElementById('reviewContainer').classList.add('hidden');
+        }
+
+        // Mostrar historial
+        function showHistory() {
+            showScreen('historyScreen');
+            const historyList = document.getElementById('historyList');
+            const history = JSON.parse(localStorage.getItem('scienceGameHistory') || '[]');
+
+            if (history.length === 0) {
+                historyList.innerHTML = `
+                    <p style="text-align: center; color: var(--text-muted); padding: 40px;">
+                        No hay prácticas registradas aún. ¡Comienza a jugar!
+                    </p>
+                `;
+                return;
+            }
+
+            historyList.innerHTML = '';
+            history.forEach((item, index) => {
+                const div = document.createElement('div');
+                div.className = 'history-item';
+
+                let scoreClass = 'bad';
+                if (item.percentage >= 90) scoreClass = 'excellent';
+                else if (item.percentage >= 70) scoreClass = 'good';
+                else if (item.percentage >= 50) scoreClass = 'regular';
+
+                div.innerHTML = `
+                    <div>
+                        <div style="font-weight: 600; margin-bottom: 4px;">Práctica #${history.length - index}</div>
+                        <div class="history-date">${item.date} • ${item.mode === 'random' ? '🎲 Aleatorio' : '📋 Orden Original'}</div>
+                    </div>
+                    <div style="text-align: right;">
+                        <div class="history-score ${scoreClass}">${item.percentage}%</div>
+                        <div style="font-size: 0.85rem; color: var(--text-muted);">${item.correct}✓ ${item.incorrect}✗</div>
+                    </div>
+                `;
+
+                historyList.appendChild(div);
+            });
+        }
+
+        // Limpiar historial
+        function clearHistory() {
+            if (confirm('¿Estás segura de que quieres borrar todo el historial? Esta acción no se puede deshacer.')) {
+                localStorage.removeItem('scienceGameHistory');
+                showHistory();
+            }
+        }
+
+        // Confirmar salida
+        function confirmExit() {
+            if (confirm('¿Segura que quieres salir? Se perderá tu progreso actual.')) {
+                showMainMenu();
+            }
+        }
+
+        // Navegación entre pantallas
+        function showScreen(screenId) {
+            ['mainMenu', 'gameScreen', 'resultsScreen', 'historyScreen'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+            document.getElementById(screenId).classList.remove('hidden');
+            document.getElementById(screenId).classList.add('fade-in');
+        }
+
+        function showMainMenu() {
+            showScreen('mainMenu');
+        }
+
+        // Inicializar
+        initParticles();
+    </script>
+</body>
+</html>
